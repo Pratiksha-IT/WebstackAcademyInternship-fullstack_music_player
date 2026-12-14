@@ -32,6 +32,8 @@ const userSchema = new mongoose.Schema({
       image: String,
       duration: String,
       audio: String,
+      source_url: String,
+      download_url: String,
     },
   ],
 });
