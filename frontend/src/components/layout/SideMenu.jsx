@@ -5,6 +5,8 @@ import logo from "../../assets/wsa-logo.jpg";
 import "../../css/sidemenu/SideMenu.css";
 import { CiUser } from "react-icons/ci";
 import { AiTwotoneHome, AiOutlineSearch, AiOutlineHeart } from "react-icons/ai";
+import { FiMusic } from "react-icons/fi";
+import { RiPlayList2Line } from "react-icons/ri";
 import { useDispatch, useSelector } from "react-redux";
 import { openAuthModal } from "../../redux/slices/uiSlice";
 
@@ -75,6 +77,18 @@ const SideMenu = ({ setView, view, onOpenEditProfile }) => {
               >
                 <AiOutlineHeart size={18} />
                 <span>Favourite</span>
+              </button>
+            </li>
+            <li>
+              <button className={getNavBtnClass("library")} onClick={() => isAuthenticated ? setView("library") : dispatch(openAuthModal("login"))}>
+                <FiMusic className="sidemenu-nav-icon" size={18} />
+                <span>My music</span>
+              </button>
+            </li>
+            <li>
+              <button className={getNavBtnClass("my-playlists")} onClick={() => isAuthenticated ? setView("my-playlists") : dispatch(openAuthModal("login"))}>
+                <RiPlayList2Line className="sidemenu-nav-icon" size={18} />
+                <span>My playlists</span>
               </button>
             </li>
           </ul>
