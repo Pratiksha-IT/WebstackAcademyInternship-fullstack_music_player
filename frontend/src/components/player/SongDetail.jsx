@@ -20,6 +20,16 @@ const SongDetail = ({ currentSong }) => {
       <div className="songdetail-text">
         <h3 className="songdetail-title">{data.name}</h3>
         <p className="songdetail-artist">{data.artist_name}</p>
+        {data.source_url && (
+          <a
+            className="songdetail-source"
+            href={data.source_url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Listen on Audius
+          </a>
+        )}
       </div>
     </div>
   );
