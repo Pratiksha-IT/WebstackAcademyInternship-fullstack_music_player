@@ -30,6 +30,20 @@ const Signup = () => {
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
+    dispatch(clearError());
+
+    if (file.size > 5 * 1024 * 1024) {
+      dispatch(setError("Avatar images must be 5 MB or smaller."));
+      e.target.value = "";
+      return;
+    }
+    if (
+      !["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)
+    ) {
+      dispatch(setError("Choose a JPEG, PNG, WebP, or GIF image."));
+      e.target.value = "";
+      return;
+    }
 
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -37,6 +51,7 @@ const Signup = () => {
       setPreviewImage(reader.result);
       setBase64Image(reader.result);
     };
+    reader.onerror = () => dispatch(setError("Could not read that image."));
   };
 
   const handleSubmit = async (e) => {
@@ -75,7 +90,9 @@ const Signup = () => {
       console.log("Signup Successfull");
     } catch (error) {
       const serverMessage =
-        error?.data?.message || error?.response?.data?.error;
+        error?.response?.data?.message ||
+        error?.response?.data?.error ||
+        error?.message;
       dispatch(setError(serverMessage || "Signup Failed. Please Try again"));
     }
   };
