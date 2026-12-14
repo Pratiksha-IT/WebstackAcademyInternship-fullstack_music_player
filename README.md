@@ -51,22 +51,13 @@ If MongoDB Community Server is installed as a Windows service, start an Administ
 
 ## Environment variables
 
-Create `backend/.env` for the API. Do not commit this file or put secret values in the frontend:
+Create `backend/.env` for the API by copying [`backend/.env.example`](backend/.env.example). The example contains fake placeholders and is safe to publish. Replace them with your own values in `backend/.env`; never commit that real secrets file or put secret values in the frontend.
 
-```dotenv
-PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/dhwanikosh
-JWT_SECRET=replace-with-a-long-random-secret
-JWT_EXPIRES_IN=7d
-FRONTEND_URL=http://localhost:5173
-IMAGEKIT_PUBLIC_KEY=your-imagekit-public-key
-IMAGEKIT_PRIVATE_KEY=your-imagekit-private-key
-IMAGEKIT_URL_ENDPOINT=https://ik.imagekit.io/your_imagekit_id
-MAILTRAP_HOST=your-smtp-host
-MAILTRAP_PORT=2525
-MAILTRAP_USER=your-smtp-username
-MAILTRAP_PASS=your-smtp-password
+```powershell
+Copy-Item .\.env.example .\.env
 ```
+
+Run that command from the `backend` directory, then replace the example values in `.env` with your actual credentials.
 
 The Vite proxy in `frontend/vite.config.js` forwards `/api` requests to `http://localhost:5000`, so `frontend/.env` should contain:
 
