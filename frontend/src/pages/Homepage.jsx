@@ -16,6 +16,7 @@ const Homepage = () => {
   const [songs, setSongs] = useState([]);
   const [searchSongs, setSearchSongs] = useState([]);
   const [openEditProfile, setOpenEditProfile] = useState(false);
+  const [pendingLibraryTrack, setPendingLibraryTrack] = useState(null);
   const auth = useSelector((state) => state.auth);
 
   const songsToDisplay = view === "search" ? searchSongs : songs;
@@ -46,6 +47,13 @@ const Homepage = () => {
     handleSeek,
     handleChangeVolume,
   } = useAudioPlayer(songsToDisplay);
+
+  useEffect(() => {
+    if (!pendingLibraryTrack || !songs.length) return;
+    const index = songs.findIndex((song) => song.id === pendingLibraryTrack);
+    if (index >= 0) playSongAtIndex(index);
+    setPendingLibraryTrack(null);
+  }, [pendingLibraryTrack, songs, playSongAtIndex]);
 
   const playerState = {
     currentSong,
@@ -131,6 +139,13 @@ const Homepage = () => {
     }, 0);
   };
 
+  const handlePlayLibraryTrack = (track, playlistTracks) => {
+    const list = playlistTracks.map((item) => ({ ...item, name: item.title || item.name }));
+    setSongs(list);
+    setView("home");
+    setPendingLibraryTrack(track.id);
+  };
+
   return (
     <div className="homepage-root">
       <audio
@@ -160,6 +175,7 @@ const Homepage = () => {
             onSelectTag={loadPlaylist}
             songsToDisplay={songsToDisplay}
             setSearchSongs={setSearchSongs}
+            onPlayTrack={handlePlayLibraryTrack}
           />
         </div>
       </div>
