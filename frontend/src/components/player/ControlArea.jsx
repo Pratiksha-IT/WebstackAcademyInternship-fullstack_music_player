@@ -9,7 +9,7 @@ import {
 import "../../css/footer/ControlArea.css";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
-import { updateFavourites } from "../../redux/slices/authSlice";
+import { updateFavourites } from "../../redux/slices/authslice.js";
 import { ImSpinner2 } from "react-icons/im";
 import { formatTime } from "../utils/helper";
 
