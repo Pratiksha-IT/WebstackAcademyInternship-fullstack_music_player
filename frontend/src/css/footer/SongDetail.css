@@ -87,6 +87,14 @@
   font-weight: 500;
 }
 
+.songdetail-source {
+  display: inline-block;
+  margin-top: 3px;
+  color: rgba(192, 132, 252, 0.95);
+  font-size: 11px;
+  text-decoration: underline;
+}
+
 /* Responsive Design */
 @media (max-width: 760px) {
   .songdetail-root {
