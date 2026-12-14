@@ -5,7 +5,6 @@ import {
   getSongs,
   toggleFavourite,
 } from "../controllers/songController.js";
-import { deleteMyTrack, getMyTracks, uploadMyTrack } from "../controllers/userTrackController.js";
 
 const songRouter = express.Router();
 
@@ -15,8 +14,5 @@ songRouter.post("/favourite", protect, toggleFavourite);
 songRouter.get("/favourites", protect, (req, res) => {
   res.json(req.user.favourites);
 });
-songRouter.get("/mine", protect, getMyTracks);
-songRouter.post("/mine", protect, uploadMyTrack);
-songRouter.delete("/mine/:id", protect, deleteMyTrack);
 
 export default songRouter;
