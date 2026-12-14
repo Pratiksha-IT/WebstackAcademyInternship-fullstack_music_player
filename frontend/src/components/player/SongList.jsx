@@ -1,5 +1,6 @@
 import "../../css/mainArea/SongList.css";
 import { formatTime } from "../utils/helper";
+import { FaDownload } from "react-icons/fa";
 
 const SongList = ({ songs, onSelectSong, currentIndex }) => {
   if (!songs || songs.length === 0) {
@@ -37,6 +38,7 @@ const SongList = ({ songs, onSelectSong, currentIndex }) => {
               <th className="songlist-th">Artist</th>
               <th className="songlist-th">Year</th>
               <th className="songlist-th th-duration">Duration</th>
+              <th className="songlist-th">Download</th>
             </tr>
           </thead>
 
@@ -53,6 +55,9 @@ const SongList = ({ songs, onSelectSong, currentIndex }) => {
                 <td className="songlist-td">{song.releasedate}</td>
                 <td className="songlist-td td-duration">
                   {formatTime(song.duration)}
+                </td>
+                <td className="songlist-td">
+                  {song.download_url && <a className="song-download" href={song.download_url} download onClick={(event) => event.stopPropagation()} aria-label={`Download ${song.name}`}><FaDownload /> Download</a>}
                 </td>
               </tr>
             ))}
