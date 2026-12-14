@@ -40,6 +40,8 @@ const ControlArea = ({ playerState, playerControls }) => {
         image: currentSong.image,
         duration: currentSong.duration,
         audio: currentSong.audio,
+        source_url: currentSong.source_url,
+        download_url: currentSong.download_url,
       };
 
       const res = await axios.post(
