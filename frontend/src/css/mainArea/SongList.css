@@ -125,6 +125,8 @@
   text-align: right;
   color: rgba(156, 163, 175, 0.85);
 }
+.song-download { display: inline-flex; align-items: center; gap: 6px; color: #d8b4fe; text-decoration: none; }
+.song-download:hover { color: #f0abfc; text-decoration: underline; }
 /* ===============================
    Empty State
 ================================ */
