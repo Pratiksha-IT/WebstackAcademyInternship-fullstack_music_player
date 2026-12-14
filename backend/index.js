@@ -9,14 +9,14 @@ dotenv.config(".env");
 const PORT = process.env.PORT || 5001;
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: "12mb" }));
 
 //Connect your database
 connectDB();
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(",").map((url) => url.trim()) : "http://localhost:5173",
     credentials: true,
   }),
 );
