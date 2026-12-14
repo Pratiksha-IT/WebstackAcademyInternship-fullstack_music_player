@@ -23,7 +23,7 @@ const EditProfile = ({ onClose }) => {
   const [newPassword, setNewPassword] = useState("");
   const [showPasswordFields, setShowCurrrentPasswordFields] = useState(false);
 
-  const [previewImage, setPreviewImage] = useState(user?.auth || "");
+  const [previewImage, setPreviewImage] = useState(user?.avatar || "");
   const [base64Image, setBase64Image] = useState("");
 
   useEffect(() => {
@@ -39,6 +39,20 @@ const EditProfile = ({ onClose }) => {
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
+    dispatch(clearError());
+
+    if (file.size > 5 * 1024 * 1024) {
+      dispatch(setError("Avatar images must be 5 MB or smaller."));
+      e.target.value = "";
+      return;
+    }
+    if (
+      !["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)
+    ) {
+      dispatch(setError("Choose a JPEG, PNG, WebP, or GIF image."));
+      e.target.value = "";
+      return;
+    }
 
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -46,6 +60,7 @@ const EditProfile = ({ onClose }) => {
       setPreviewImage(reader.result);
       setBase64Image(reader.result);
     };
+    reader.onerror = () => dispatch(setError("Could not read that image."));
   };
 
   //Submit Handler
@@ -83,7 +98,7 @@ const EditProfile = ({ onClose }) => {
         payload,
         {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${storeToken}`,
           },
         },
       );
