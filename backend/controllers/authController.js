@@ -7,6 +7,39 @@ import sendMail from "../utils/sendEmail.js";
 
 dotenv.config();
 
+const uploadAvatar = async (dataUrl, fileNamePrefix) => {
+  const match = dataUrl.match(
+    /^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/]+={0,2})$/i,
+  );
+  if (!match) {
+    const error = new Error("Choose a valid JPEG, PNG, WebP, or GIF image.");
+    error.status = 400;
+    throw error;
+  }
+
+  const extensionByMime = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+    "image/gif": "gif",
+  };
+  const mimeType = match[1].toLowerCase();
+  const imageBuffer = Buffer.from(match[2], "base64");
+  if (imageBuffer.length > 5 * 1024 * 1024) {
+    const error = new Error("Avatar images must be 5 MB or smaller.");
+    error.status = 413;
+    throw error;
+  }
+
+  const uploadResponse = await imagekit.upload({
+    file: imageBuffer,
+    fileName: `${fileNamePrefix}.${extensionByMime[mimeType]}`,
+    folder: "/mern-music-player",
+  });
+
+  return uploadResponse.url;
+};
+
 //create token function
 
 const createToken = (userId) => {
@@ -34,17 +67,9 @@ const signup = async (req, res) => {
       return res.status(400).json({ message: "Email Id already Exist... " });
     }
 
-    let avatarUrl = "";
-    if (avatar) {
-      // Corrected the variable name here from constResponse to uploadResponse
-      const uploadResponse = await imagekit.upload({
-        file: avatar,
-        fileName: `avatar_${Date.now()}.jpg`,
-        folder: "/mern-music-player",
-      });
-
-      avatarUrl = uploadResponse.url;
-    }
+    const avatarUrl = avatar
+      ? await uploadAvatar(avatar, `avatar_${Date.now()}`)
+      : "";
 
     const user = await User.create({
       name,
@@ -67,7 +92,7 @@ const signup = async (req, res) => {
     });
   } catch (error) {
     console.error("Signup not successfull", error);
-    res.status(500).json({ message: error.message }); // This will show you the real issue
+    res.status(error.status || 500).json({ message: error.message });
   }
 };
 
@@ -235,13 +260,7 @@ const editProfile = async (req, res) => {
       user.password = newPassword;
     }
     if (avatar) {
-      const uploadResponse = await imagekit.upload({
-        file: avatar,
-        fileName: `avatar_${userId}_${Date.now()}.jpg`,
-        folder: "/mern-music-palyer",
-      });
-
-      user.avatar = uploadResponse.url;
+      user.avatar = await uploadAvatar(avatar, `avatar_${userId}_${Date.now()}`);
     }
 
     await user.save();
@@ -256,8 +275,10 @@ const editProfile = async (req, res) => {
       message: "Profile updated successfully",
     });
   } catch (error) {
-    console.error("Edit Profile Error:", error.message);
-    res.status(500).json({ message: "Error in updating profile " });
+    console.error("Edit Profile Error:", error);
+    res
+      .status(error.status || 500)
+      .json({ message: error.message || "Error in updating profile" });
   }
 };
 
